@@ -2,22 +2,20 @@
 
 A web platform where students of the Paper Airplanes _Women in Tech_ program publish their projects, and visitors can browse them by category.
 
-> **Status:** The front-end is complete and runs on sample data. The PHP API and MySQL database are in progress.
 
 ## MVP Features
 
 - **For Visitors:** Browse all projects, search, filter by category, and view project details without needing an account.
 - **For Students:** Sign up, log in, and publish/edit/delete **their own** projects.
 - Profile page to manage the student's projects.
-- Responsive layout, keyboard-friendly controls, and reduced-motion support for the animated planes.
 
 ## Tech Stack
 
 | Layer              | Technology                               |
 | ------------------ | ---------------------------------------- |
 | Front end          | React 19 (Vite), React Router            |
-| Back end (planned) | PHP 8 with PDO, JSON API                 |
-| Database (planned) | MySQL                                    |
+| Back end  | PHP 8 with PDO, JSON API                 |
+| Database  | MySQL                                    |
 | Fonts              | Fraunces and DM Sans (via `@fontsource`) |
 
 ## Getting Started
@@ -30,9 +28,8 @@ cd frontend
 npm install
 npm run dev
 
-(Link: `http://localhost:5173`).
 
-### Back end (coming soon)
+### Back end 
 
 1. Install XAMPP and start Apache and MySQL.
 2. Import `database/schema.sql` with phpMyAdmin.
@@ -54,7 +51,7 @@ npm run dev
 ![User Flow Diagram](https://github.com/SE-MaiAbuAmsha/student-showcase/blob/main/student_showcase_flow.png)
 
 
-## Data model (planned)
+## Data model 
 
 | Table        | Columns                                                                                   |
 | ------------ | ----------------------------------------------------------------------------------------- |
@@ -62,7 +59,7 @@ npm run dev
 | `categories` | id, name (unique)                                                                         |
 | `projects`   | id, user_id, category_id, title, description, image_url, github_url, demo_url, created_at |
 
-## API (planned)
+## API 
 
 | Method       | Endpoint                    | Auth  | Purpose                     |
 | ------------ | --------------------------- | ----- | --------------------------- |
@@ -86,14 +83,14 @@ components/ Navbar, Footer, Layout, Hero, PlaneField, ProjectCard, ProjectForm, 
 pages/ Home, Projects, ProjectDetails, Profile, ShareProject, EditProject, Login, SignUp
 data/ sample projects and categories
 assets/ project images
-api/ PHP endpoints (in progress)
-database/ schema.sql (in progress)
+api/ PHP endpoints 
+database/ schema.sql 
 ````
 
 ## Design notes
 
 - Palette: navy `#0D1C42`, blue `#22396F`, cream `#FCF1D0`, ink `#010736`.
-- The logo is an original mark (a folded W with a small paper airplane) made for this project. It is not the official Paper Airplanes logo.
+- The logo is an original mark (a folded W with a small paper airplane) made for this project.
 
 ## Known limitations
 
@@ -106,11 +103,10 @@ database/ schema.sql (in progress)
 - [x] Front end with sample data
 - [x] MySQL schema and seed data
 - [x] Read endpoints and connecting the front end
-- [ ] Create, update and delete endpoints
-- [ ] Sessions, ownership checks and validation
-- [ ] Testing, security checklist and final polish
+- [x] Create, update and delete endpoints
+- [x] Sessions, ownership checks and validation
+- [x] Testing, security checklist and final polish
 
 ## Credits
 
 Built as the final project of the Web Development 2 course in the Paper Airplanes _Women in Tech_ program. Project names, authors and descriptions in the sample data are fictional.
-````
