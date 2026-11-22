@@ -81,3 +81,21 @@
   height: 24px;
   display: block;
 }
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column; 
+    padding: 15px;
+    gap: 15px;
+  }
+
+  .navbar__links {
+    flex-wrap: wrap; 
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .navbar__titles small {
+    display: none; 
+  }
+}

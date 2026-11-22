@@ -77,3 +77,18 @@
   outline: 2px solid var(--navy);
   outline-offset: 2px;
 }
+@media (max-width: 768px) {
+  .projects-grid,
+  .projects-page__grid {
+    grid-template-columns: 1fr !important; 
+    gap: 20px;
+  }
+  .projects-page {
+    padding: 20px 15px !important; 
+  }
+  
+  .projects-page__grid {
+    padding: 0 !important; 
+    gap: 15px !important;
+  }
+}

@@ -239,3 +239,46 @@
   from { opacity: 0; transform: translateY(-20px); }
   to { opacity: 1; transform: translateY(0); }
 }
+@media (max-width: 768px) {
+  .profile-page {
+    padding: 20px 15px !important;
+  }
+
+  .profile-header-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+
+  .profile-info {
+    flex-direction: column;
+  }
+
+  .profile-projects-grid {
+    grid-template-columns: 1fr !important; 
+  }
+   .profile-section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .profile-section-header h2 {
+    font-size: 1.5rem; 
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .project-count {
+    font-size: 0.9rem;
+  }
+
+  .add-project-btn {
+    width: 100%; 
+    text-align: center;
+    font-size: 0.9rem;
+    padding: 10px;
+  }
+}

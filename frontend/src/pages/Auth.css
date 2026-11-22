@@ -142,3 +142,18 @@
   font-size: 0.9rem;
   font-weight: 600;
 }
+@media (max-width: 600px) {
+  .auth-card {
+    padding: 30px 20px !important; 
+    width: 95% !important; 
+    border-radius: 20px;
+  }
+
+  .auth-header {
+    padding: 15px 20px !important;
+  }
+
+  .auth-titles h1 {
+    font-size: 1.6rem;
+  }
+}
