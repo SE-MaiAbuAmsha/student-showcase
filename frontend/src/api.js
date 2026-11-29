@@ -3,7 +3,8 @@ const API_BASE =
   "https://delightful-creation-production-16bd1b42.up.railway.app";
 
 export async function api(url, options = {}) {
-  const fullUrl = url.startsWith("http") ? url : `${API_BASE}${url}`;
+  const cleanUrl = url.replace(/^\/api/, "");
+  const fullUrl = url.startsWith("http") ? url : `${API_BASE}${cleanUrl}`;
 
   let response;
   try {
