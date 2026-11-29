@@ -1,5 +1,5 @@
 // one place for every request to the PHP API.
-const API_BASE = import.meta.env.VITE_API_URL || "";
+const API_BASE = "https://railway.app";
 
 export async function api(url, options = {}) {
   const fullUrl = url.startsWith("http") ? url : `${API_BASE}${url}`;
