@@ -1,14 +1,20 @@
 <?php
 // db.php: the database connection used by every API file.
-if (PHP_VERSION_ID >= 70300) {
+
+$is_https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') 
+            || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+
+if (session_status() === PHP_SESSION_NONE) {
     session_set_cookie_params([
         'lifetime' => 86400,
         'path' => '/',
-        'secure' => true,
+        'secure' => $is_https,
         'httponly' => true,
-        'samesite' => 'None'
+        'samesite' => $is_https ? 'None' : 'Lax'
     ]);
+    session_start();
 }
+
 $db_host = getenv('MYSQLHOST') ?: 'localhost';
 $db_port = getenv('MYSQLPORT') ?: '3306';
 $db_name = getenv('MYSQLDATABASE') ?: 'student_showcase_db';
