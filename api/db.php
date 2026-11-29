@@ -1,4 +1,5 @@
 <?php
+// db.php: the database connection used by every API file.
 
 $db_host = getenv('MYSQLHOST') ?: 'localhost';
 $db_port = getenv('MYSQLPORT') ?: '3306';
@@ -11,7 +12,7 @@ header("Access-Control-Allow-Origin: $allowed_origin");
 header("Access-Control-Allow-Credentials: true");
 header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
 header("Access-Control-Allow-Headers: Content-Type, Authorization");
-
+header("Content-Type: application/json; charset=UTF-8");
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(200);
