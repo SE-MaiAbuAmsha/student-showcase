@@ -2,6 +2,7 @@ import { useState } from "react";
 import ProjectCard from "./ProjectCard";
 import "./ProjectForm.css";
 import { CATEGORIES } from "../data/projects";
+import { api } from "../api";
 
 export default function ProjectForm({
   initialData = null,
@@ -18,10 +19,13 @@ export default function ProjectForm({
     imageUrl: initialData?.imageUrl || "",
   });
 
+  const [submitting, setSubmitting] = useState(false);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -48,23 +52,19 @@ export default function ProjectForm({
       ? "/api/update_project.php"
       : "/api/create_project.php";
 
+    setSubmitting(true);
     try {
-      const response = await fetch(endpoint, {
+      await api(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-
-      const data = await response.json();
-
-      if (response.ok) {
-        onSave();
-      } else {
-        alert(data.error || "Failed to save project.");
-      }
+      onSave();
     } catch (err) {
       console.error(err);
-      alert("Failed to connect to the server.");
+      alert(err.message || "Failed to save project.");
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -156,7 +156,7 @@ export default function ProjectForm({
                   className="pf-input"
                   value={formData.githubUrl}
                   onChange={handleChange}
-                  placeholder="https://github.com/..."
+                  placeholder="https://github.com..."
                 />
               </div>
             </div>
@@ -194,8 +194,12 @@ export default function ProjectForm({
 
           {/* Form Actions */}
           <div className="form-actions">
-            <button type="submit" className="save-btn">
-              {initialData ? "Save Changes →" : "Publish project →"}
+            <button type="submit" className="save-btn" disabled={submitting}>
+              {submitting
+                ? "Saving..."
+                : initialData
+                  ? "Save Changes →"
+                  : "Publish Project →"}
             </button>
             <button type="button" className="cancel-btn" onClick={onCancel}>
               Cancel
