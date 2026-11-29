@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { api } from "../api";
 import PlaneField from "../components/PlaneField";
 import Logo from "../components/Logo";
 import "./Auth.css";
@@ -20,24 +21,18 @@ export default function Login() {
     setLoading(true);
 
     try {
-      const response = await fetch("/api/login.php", {
+      const data = await api("/api/login.php", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
       });
 
-      const data = await response.json();
-
-      if (response.ok) {
-        localStorage.setItem("userName", data.student.name);
-        localStorage.setItem("userEmail", data.student.email);
-        localStorage.setItem("userId", data.student.id);
-        navigate("/profile");
-      } else {
-        setError(data.error || "Login failed.");
-      }
-    } catch {
-      setError("Could not reach the server.");
+      localStorage.setItem("userName", data.student.name);
+      localStorage.setItem("userEmail", data.student.email);
+      localStorage.setItem("userId", data.student.id);
+      navigate("/profile");
+    } catch (err) {
+      setError(err.message || "Login failed.");
     } finally {
       setLoading(false);
     }

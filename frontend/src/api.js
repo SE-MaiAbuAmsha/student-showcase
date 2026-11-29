@@ -1,8 +1,15 @@
 // one place for every request to the PHP API.
+const API_BASE = import.meta.env.VITE_API_URL || "";
+
 export async function api(url, options = {}) {
+  const fullUrl = url.startsWith("http") ? url : `${API_BASE}${url}`;
+
   let response;
   try {
-    response = await fetch(url, options);
+    response = await fetch(fullUrl, {
+      credentials: "include",
+      ...options,
+    });
   } catch {
     // the server is off or the network is down
     throw new Error("Could not reach the server.");
@@ -12,7 +19,7 @@ export async function api(url, options = {}) {
   try {
     data = await response.json();
   } catch {
-    // the answer was not JSON (for example a PHP warning)
+    // the answer was not JSON
   }
 
   // 400, 401, 403, 404, 500... become an Error carrying the server's message

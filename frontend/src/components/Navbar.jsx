@@ -1,4 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
+import { api } from "../api";
 import Logo from "./Logo";
 import "./Navbar.css";
 
@@ -9,7 +10,7 @@ function Navbar() {
 
   const handleLogout = async () => {
     try {
-      await fetch("/api/logout.php", { method: "POST" }); // destroy the server session
+      await api("/api/logout.php", { method: "POST" });
     } catch {
       // The server is unreachable: we still clear the browser data below.
     }

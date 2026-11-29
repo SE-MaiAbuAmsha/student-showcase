@@ -1,13 +1,22 @@
 <?php
-// db.php: the database connection used by every API file.
 
-$db_host = 'localhost';
-$db_name = 'student_showcase_db';
-$db_user = 'root';
-$db_pass = '';
+$db_host = getenv('MYSQLHOST') ?: 'localhost';
+$db_port = getenv('MYSQLPORT') ?: '3306';
+$db_name = getenv('MYSQLDATABASE') ?: 'student_showcase_db';
+$db_user = getenv('MYSQLUSER') ?: 'root';
+$db_pass = getenv('MYSQLPASSWORD') ?: '';
 
-// the CORS lines were removed because the Vite proxy makes them unnecessary
-header('Content-Type: application/json; charset=UTF-8');
+$allowed_origin = getenv('FRONTEND_URL') ?: 'http://localhost:5173';
+header("Access-Control-Allow-Origin: $allowed_origin");
+header("Access-Control-Allow-Credentials: true");
+header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
+header("Access-Control-Allow-Headers: Content-Type, Authorization");
+
+
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(200);
+    exit();
+}
 
 function respond($status, $data)
 {
@@ -18,16 +27,15 @@ function respond($status, $data)
 
 try {
     $pdo = new PDO(
-        "mysql:host=$db_host;dbname=$db_name;charset=utf8mb4",
+        "mysql:host=$db_host;port=$db_port;dbname=$db_name;charset=utf8mb4",
         $db_user,
         $db_pass,
         [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,       // throw errors instead of failing silently
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,  // rows come back as named arrays
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         ]
     );
 } catch (PDOException $e) {
-    // the real reason goes to the server log, the browser gets a generic message
     error_log('DB connection failed: ' . $e->getMessage());
     respond(500, ['error' => 'Server error. Please try again later.']);
 }

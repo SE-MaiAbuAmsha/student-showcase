@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import PlaneField from "../components/PlaneField";
 import "./Auth.css";
+import { api } from "../api";
 import Logo from "../components/Logo";
 import Footer from "../components/Footer";
 import welcomeGirl from "../assets/projects/welcome-girl.jpg";
@@ -24,7 +25,6 @@ export default function SignUp() {
     e.preventDefault();
     setError("");
 
-    // length check first, then the match check
     if (password.length < 8) {
       setError("Password must be at least 8 characters.");
       return;
@@ -34,28 +34,22 @@ export default function SignUp() {
       return;
     }
 
-    setLoading(true); // block double clicks while the request runs
+    setLoading(true);
     try {
-      // relative URL. The Vite proxy forwards /api to Apache.
-      const response = await fetch("/api/register.php", {
+      await api("/api/register.php", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: fullName.trim(), email, password }),
       });
-      const data = await response.json();
 
-      if (response.ok) {
-        navigate("/login");
-      } else {
-        setError(data.error || "Registration failed.");
-      }
-    } catch {
-      //a clear message, nothing technical shown to the user
-      setError("Could not reach the server. Please try again.");
+      navigate("/login");
+    } catch (err) {
+      setError(err.message || "Registration failed.");
     } finally {
-      setLoading(false); // always enable the button again
+      setLoading(false);
     }
   };
+
   return (
     <div className="auth-page">
       <PlaneField />
