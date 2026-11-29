@@ -2,13 +2,13 @@
 
 A full-stack web platform where students of the Paper Airplanes _Women in Tech_ program publish their projects, and visitors can browse them by category.
 
-🔗 **Live Demo:** [student-showcase-production-9c944c0f.up.railway.app]
+🔗 **Live Demo:**
+[![Live Demo](https://student-showcase-production-9c944c0f.up.railway.app)](https://student-showcase-production-9c944c0f.up.railway.app)
 
 ## MVP Features
 
 - **For Visitors:** Browse all projects, search, filter by category, and view project details without needing an account.
 - **For Students:** Sign up, log in, and publish/edit/delete **their own** projects with a live card preview.
-- **Profile Management:** Dedicated profile page to view and manage the student's published projects.
 
 ## Tech Stack
 
@@ -52,7 +52,7 @@ npm run dev
 
 ## User flow
 
-![User Flow Diagram](https://github.com)
+![User Flow Diagram](student_showcase_flow.png)
 
 ## Data model
 
