@@ -3,7 +3,7 @@
 A full-stack web platform where students of the Paper Airplanes _Women in Tech_ program publish their projects, and visitors can browse them by category.
 
 🔗 **Live Demo:**
-[![Live Demo](https://student-showcase-production-9c944c0f.up.railway.app)](https://student-showcase-production-9c944c0f.up.railway.app)
+[![Live Demo](https://student-showcase-production-9c944c0f.up.railway.app)]
 
 ## MVP Features
 
