@@ -1,5 +1,6 @@
 .details {
-  padding: 20px 15px 60px; /* مسافات مريحة */
+  padding: 24px 16px 64px;
+  box-sizing: border-box;
 }
 
 .details__back {
@@ -16,57 +17,76 @@
 }
 
 .details__card {
-  max-width: 820px;
+  max-width: 860px;
   margin: 16px auto 0;
-  padding: 30px;
+  padding: 36px;
   border-radius: 20px;
-  background: #fff;
-  box-shadow: 0 4px 20px rgba(1, 7, 54, 0.06);
+  background: #ffffff;
+  box-shadow: 0 4px 24px rgba(1, 7, 54, 0.06);
+  box-sizing: border-box;
 }
 
 .details__header {
   display: flex;
-  flex-direction: column; /* ✨ نخليهم تحت بعض دايماً */
-  gap: 16px;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
   padding-bottom: 24px;
   border-bottom: 1px solid #e8e8ee;
 }
 
-/* أزرار التعديل والحذف (لو ظاهرة) */
 .details__owner {
   display: flex;
+  align-items: center;
   gap: 10px;
-  width: 100%; /* ✨ تاخد عرض الشاشة */
+  flex-shrink: 0;
 }
 
 .details__owner .details__btn {
-  flex: 1; /* ✨ الأزرار تتوزع بالتساوي */
+  width: auto;
+  min-width: 100px;
+  padding: 10px 20px;
+  font-size: 0.92rem;
 }
 
 .details__title {
-  margin: 12px 0 4px;
+  margin: 12px 0 6px;
   font-family: var(--font-heading);
-  font-size: 2rem; /* تصغير الخط */
+  font-size: 2.2rem;
   line-height: 1.2;
   color: var(--ink);
+  word-break: break-word;
 }
 
 .details__author {
   margin: 0;
+  font-size: 0.98rem;
   color: #4a5675;
 }
 
 .details__image {
-  height: 250px; /* ✨ تصغير الصورة عشان متاخدش الشاشة كلها */
-  margin: 20px 0;
+  width: 100%;
+  height: 360px;
+  margin: 24px 0;
   border-radius: 16px;
   overflow: hidden;
-  background: #e8eef9;
-  padding: 10px;
+  background: #f1f5fb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.details__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .details__subtitle {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   font-family: var(--font-heading);
   font-size: 1.4rem;
   color: var(--ink);
@@ -74,33 +94,44 @@
 
 .details__text {
   margin: 0;
-  line-height: 1.6;
+  font-size: 1.02rem;
+  line-height: 1.7;
   color: #2d3550;
   white-space: pre-line;
+  word-break: break-word;
 }
 
 .details__actions {
   display: flex;
-  flex-direction: column; /* ✨ الأزرار تحت بعضها على الموبايل */
-  gap: 10px;
-  margin-top: 20px;
+  flex-direction: row;
+  gap: 14px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid #f0f0f5;
+}
+
+.details__actions .details__btn {
+  flex: 1;
+  max-width: 240px;
 }
 
 .details__btn {
-  display: flex; /* عشان الأزرار تاخد العرض كامل */
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  padding: 12px 20px;
+  min-height: 46px;
+  padding: 12px 24px;
   border: 2px solid var(--navy);
-  border-radius: 50px; /* شكل كبسولة */
+  border-radius: 50px;
   background: transparent;
   color: var(--navy);
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: 0.98rem;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .details__btn:hover {
@@ -125,18 +156,71 @@
 
 .details__btn--danger:hover {
   background: #b91c1c;
-  color: #fff;
+  color: #ffffff;
 }
 
 .details__missing {
   max-width: 820px;
   margin: 16px auto 0;
-  padding: 40px 20px;
+  padding: 48px 20px;
   text-align: center;
+  background: #ffffff;
+  border-radius: 20px;
+}
+
+.details__missing .details__btn {
+  margin-top: 16px;
+  width: auto;
 }
 
 .details__error {
   margin: 16px 0 0;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #fef2f2;
   color: #b91c1c;
   font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .details__card {
+    padding: 22px 18px;
+    border-radius: 16px;
+  }
+
+  .details__header {
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 20px;
+  }
+
+  .details__owner {
+    width: 100%;
+  }
+
+  .details__owner .details__btn {
+    flex: 1;
+    width: 100%;
+  }
+
+  .details__title {
+    font-size: 1.7rem;
+  }
+
+  .details__image {
+    height: 230px;
+    margin: 18px 0;
+  }
+
+  .details__actions {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 22px;
+    padding-top: 20px;
+  }
+
+  .details__actions .details__btn {
+    max-width: 100%;
+    width: 100%;
+  }
 }
