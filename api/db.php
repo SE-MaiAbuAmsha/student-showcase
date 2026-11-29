@@ -1,6 +1,14 @@
 <?php
 // db.php: the database connection used by every API file.
-
+if (PHP_VERSION_ID >= 70300) {
+    session_set_cookie_params([
+        'lifetime' => 86400,
+        'path' => '/',
+        'secure' => true,
+        'httponly' => true,
+        'samesite' => 'None'
+    ]);
+}
 $db_host = getenv('MYSQLHOST') ?: 'localhost';
 $db_port = getenv('MYSQLPORT') ?: '3306';
 $db_name = getenv('MYSQLDATABASE') ?: 'student_showcase_db';
