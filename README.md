@@ -8,6 +8,17 @@ A full-stack web platform where students of the Paper Airplanes _Women in Tech_ 
 
 - **For Visitors:** Browse all projects, search, filter by category, and view project details without needing an account.
 - **For Students:** Sign up, log in, and publish/edit/delete **their own** projects with a live card preview.
+- **Security & Access Control:** Session-based authentication (`HttpOnly`, `Secure`, `SameSite=None` cookies) with strict server-side ownership verification on all create, update, and delete operations.
+
+## Screenshots
+
+|                Home Page                |                  Browse Projects                  |
+| :-------------------------------------: | :-----------------------------------------------: |
+| ![Home Page](docs/screenshots/home.png) | ![Browse Projects](docs/screenshots/projects.png) |
+
+|                 Student Profile                  |                 Share / Edit Project                 |
+| :----------------------------------------------: | :--------------------------------------------------: |
+| ![Student Profile](docs/screenshots/profile.png) | ![Share Project](docs/screenshots/share-project.png) |
 
 ## Tech Stack
 
