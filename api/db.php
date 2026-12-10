@@ -1,28 +1,20 @@
 <?php
 // db.php: the database connection used by every API file.
 
-$is_https = true;
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+$allowed_origins = [
+    'http://localhost:5173',
+    'https://railway.app'
+];
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_set_cookie_params([
-        'lifetime' => 86400,
-        'path' => '/',
-        'secure' => true,
-        'httponly' => true,
-        'samesite' => 'None'
-    ]);
-    session_start();
+if (getenv('FRONTEND_URL')) {
+    $allowed_origins[] = rtrim(getenv('FRONTEND_URL'), '/');
 }
 
-$db_host = getenv('MYSQLHOST') ?: 'localhost';
-$db_port = getenv('MYSQLPORT') ?: '3306';
-$db_name = getenv('MYSQLDATABASE') ?: 'student_showcase_db';
-$db_user = getenv('MYSQLUSER') ?: 'root';
-$db_pass = getenv('MYSQLPASSWORD') ?: '';
+if (in_array($origin, $allowed_origins, true)) {
+    header("Access-Control-Allow-Origin: $origin");
+}
 
-// CORS Headers
-$allowed_origin = getenv('FRONTEND_URL') ?: 'http://localhost:5173';
-header("Access-Control-Allow-Origin: $allowed_origin");
 header("Access-Control-Allow-Credentials: true");
 header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
 header("Access-Control-Allow-Headers: Content-Type, Authorization");
@@ -32,6 +24,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(200);
     exit();
 }
+
+$is_https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+    || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_set_cookie_params([
+        'lifetime' => 86400,
+        'path' => '/',
+        'secure' => $is_https,
+        'httponly' => true,
+        'samesite' => $is_https ? 'None' : 'Lax'
+    ]);
+    session_start();
+}
+
+$db_host = getenv('MYSQLHOST') ?: 'localhost';
+$db_port = getenv('MYSQLPORT') ?: '3306';
+$db_name = getenv('MYSQLDATABASE') ?: 'student_showcase_db';
+$db_user = getenv('MYSQLUSER') ?: 'root';
+$db_pass = getenv('MYSQLPASSWORD') ?: '';
 
 function respond($status, $data)
 {
