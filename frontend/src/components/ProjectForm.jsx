@@ -29,16 +29,9 @@ export default function ProjectForm({
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const studentId = localStorage.getItem("userId");
-    if (!studentId && !initialData) {
-      alert("You must be logged in to add a project.");
-      return;
-    }
-
     const isEditing = !!initialData;
 
     const payload = {
-      student_id: studentId,
       project_id: isEditing ? initialData.id : null,
       category: formData.category,
       title: formData.title,

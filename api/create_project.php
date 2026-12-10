@@ -1,15 +1,22 @@
 <?php
 require_once 'db.php';
+session_start();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
-    echo json_encode(['error' => 'Method not allowed. Please use POST.']);
+    echo json_encode(['error' => 'Method not allowed.']);
     exit();
 }
 
+if (!isset($_SESSION['user_id'])) {
+    http_response_code(401);
+    echo json_encode(['error' => 'You must be logged in to publish a project.']);
+    exit();
+}
+$student_id = $_SESSION['user_id'];
+
 $data = json_decode(file_get_contents('php://input'), true);
 
-$student_id = isset($data['student_id']) ? (int)$data['student_id'] : 0;
 $category_name = trim((string)($data['category'] ?? ''));
 $title = trim((string)($data['title'] ?? ''));
 $description = trim((string)($data['description'] ?? ''));
@@ -17,7 +24,7 @@ $image_url = trim((string)($data['imageUrl'] ?? ''));
 $github_url = trim((string)($data['githubUrl'] ?? ''));
 $demo_url = trim((string)($data['demoUrl'] ?? ''));
 
-if ($student_id <= 0 || $category_name === '' || $title === '' || $description === '') {
+if ($category_name === '' || $title === '' || $description === '') {
     http_response_code(400);
     echo json_encode(['error' => 'Please fill all required fields.']);
     exit();
@@ -34,7 +41,7 @@ try {
 
     if (!$category) {
         http_response_code(400);
-        echo json_encode(['error' => 'Invalid category selected.']);
+        echo json_encode(['error' => 'Invalid category.']);
         exit();
     }
     $category_id = $category['id'];
@@ -43,12 +50,9 @@ try {
     $stmt->execute([$student_id, $category_id, $title, $description, $image_url, $github_url, $demo_url]);
 
     http_response_code(201);
-    echo json_encode([
-        'message' => 'Project published successfully!',
-        'project_id' => $pdo->lastInsertId()
-    ]);
+    echo json_encode(['message' => 'Project published successfully!']);
 } catch (PDOException $e) {
-    error_log('Create project failed: ' . $e->getMessage());
+    error_log($e->getMessage());
     http_response_code(500);
-    echo json_encode(['error' => 'Server error. Could not publish project.']);
+    echo json_encode(['error' => 'Server error.']);
 }

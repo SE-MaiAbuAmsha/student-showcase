@@ -4,7 +4,6 @@ A full-stack web platform where students of the Paper Airplanes _Women in Tech_ 
 
 🔗 **Live Demo:** [Visit Student Showcase Live](https://student-showcase-production-9c944c0f.up.railway.app)
 
-
 ## MVP Features
 
 - **For Visitors:** Browse all projects, search, filter by category, and view project details without needing an account.
