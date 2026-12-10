@@ -1,6 +1,5 @@
 <?php
 require_once 'db.php';
-session_start();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' && $_SERVER['REQUEST_METHOD'] !== 'PUT') {
     http_response_code(405);
