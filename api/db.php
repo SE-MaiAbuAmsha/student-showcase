@@ -1,8 +1,7 @@
 <?php
 // db.php: the database connection used by every API file.
 
-$is_https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
-    || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+$is_https = true;
 
 if (session_status() === PHP_SESSION_NONE) {
     session_set_cookie_params([
@@ -10,7 +9,7 @@ if (session_status() === PHP_SESSION_NONE) {
         'path' => '/',
         'secure' => $is_https,
         'httponly' => true,
-        'samesite' => $is_https ? 'None' : 'Lax'
+        'samesite' => 'None'
     ]);
     session_start();
 }
@@ -21,7 +20,7 @@ $db_name = getenv('MYSQLDATABASE') ?: 'student_showcase_db';
 $db_user = getenv('MYSQLUSER') ?: 'root';
 $db_pass = getenv('MYSQLPASSWORD') ?: '';
 
-
+// CORS Headers
 $allowed_origin = getenv('FRONTEND_URL') ?: 'http://localhost:5173';
 header("Access-Control-Allow-Origin: $allowed_origin");
 header("Access-Control-Allow-Credentials: true");
