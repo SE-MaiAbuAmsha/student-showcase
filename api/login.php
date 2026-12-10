@@ -23,9 +23,9 @@ try {
         respond(401, ['error' => 'Invalid email or password.']);
     }
 
-    start_session();
     session_regenerate_id(true);
-    $_SESSION['student_id'] = (int)$student['id'];
+    $_SESSION['user_id'] = (int)$student['id'];
+    $_SESSION['user_name'] = $student['name'];
 
     respond(200, [
         'student' => [

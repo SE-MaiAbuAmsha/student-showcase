@@ -15,7 +15,7 @@ function start_session()
 function current_student_id()
 {
     start_session();
-    return isset($_SESSION['student_id']) ? (int)$_SESSION['student_id'] : null;
+    return isset($_SESSION['user_id']) ? (int)$_SESSION['user_id'] : null;
 }
 
 function require_login()

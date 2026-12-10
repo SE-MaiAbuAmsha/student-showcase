@@ -1,8 +1,8 @@
 <?php
 // db.php: the database connection used by every API file.
 
-$is_https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') 
-            || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+$is_https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+    || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
 
 if (session_status() === PHP_SESSION_NONE) {
     session_set_cookie_params([
@@ -20,6 +20,7 @@ $db_port = getenv('MYSQLPORT') ?: '3306';
 $db_name = getenv('MYSQLDATABASE') ?: 'student_showcase_db';
 $db_user = getenv('MYSQLUSER') ?: 'root';
 $db_pass = getenv('MYSQLPASSWORD') ?: '';
+
 
 $allowed_origin = getenv('FRONTEND_URL') ?: 'http://localhost:5173';
 header("Access-Control-Allow-Origin: $allowed_origin");
